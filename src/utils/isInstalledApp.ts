@@ -1,12 +1,12 @@
-interface CapacitorWindow extends Window {
+type CapacitorWindow = Window & {
   Capacitor?: {
     isNativePlatform?: () => boolean;
   };
-}
+};
 
-interface NavigatorStandalone extends Navigator {
+type NavigatorStandalone = Navigator & {
   standalone?: boolean;
-}
+};
 
 const isWindowDefined: boolean = typeof window !== "undefined";
 
