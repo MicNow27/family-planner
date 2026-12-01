@@ -40,25 +40,25 @@ const onboarding = (children: RouteTypes[]): RouteTypes => ({
 
 const routes: RouteTypes[] = [
   {
-    element: <StartingUp />,
+    Component: StartingUp,
     children: [
       {
         path: "/auth-callback",
-        element: <AuthCallback />,
+        Component: AuthCallback,
       },
       {
         path: "/reset-password",
-        element: <ResetPassword />,
+        Component: ResetPassword,
         handle: { header: { showBackButton: true, backButtonRoute: "/" } },
       },
       {
         path: "/error-page",
-        element: <ErrorPage />,
+        Component: ErrorPage,
         handle: { header: { showBackButton: true, backButtonRoute: "/" } },
       },
       {
         path: "*",
-        element: <PageNotFound />,
+        Component: PageNotFound,
         handle: { header: { showBackButton: true, backButtonRoute: "/" } },
       },
     ],
@@ -67,31 +67,31 @@ const routes: RouteTypes[] = [
   guest([
     {
       path: "/",
-      element: <Landing />,
+      Component: Landing,
     },
     {
-      element: <StartingUp />,
+      Component: StartingUp,
       children: [
         {
           path: "/sign-up",
-          element: <SignUp />,
+          Component: SignUp,
           handle: { header: { showBackButton: true, backButtonRoute: "/" } },
         },
         {
           path: "/login",
-          element: <Login />,
+          Component: Login,
           handle: { header: { showBackButton: true, backButtonRoute: "/" } },
         },
         {
           path: "/forgot-password",
-          element: <ForgotPassword />,
+          Component: ForgotPassword,
           handle: {
             header: { showBackButton: true, backButtonRoute: "/login" },
           },
         },
         {
           path: "/check-email",
-          element: <CheckEmail />,
+          Component: CheckEmail,
           handle: { header: { showBackButton: true, backButtonRoute: "/" } },
         },
       ],
@@ -101,11 +101,11 @@ const routes: RouteTypes[] = [
   auth([
     onboarding([
       {
-        element: <App />,
+        Component: App,
         children: [
           {
             path: "/onboarding",
-            element: <Onboarding />,
+            Component: Onboarding,
             handle: { header: { title: GET_STARTED } },
           },
         ],
@@ -114,11 +114,11 @@ const routes: RouteTypes[] = [
 
     dashboard([
       {
-        element: <App />,
+        Component: App,
         children: [
           {
             path: "/my-family",
-            element: <MyFamily />,
+            Component: MyFamily,
             handle: {
               header: {
                 title: MY_FAMILY,
@@ -128,7 +128,7 @@ const routes: RouteTypes[] = [
           },
           {
             path: "/settings",
-            element: <SettingsLanding />,
+            Component: SettingsLanding,
             handle: {
               header: {
                 title: SETTINGS,
