@@ -1,13 +1,11 @@
 import type { HeaderSettings } from "@navigation/types/headerTypes.ts";
-import * as React from "react";
+import type { RouteObject } from "react-router";
 
 export type Handle = {
   header: HeaderSettings;
 };
 
-export type RouteTypes = {
-  path?: string;
-  element: React.ReactNode;
+export type RouteTypes = RouteObject & {
   handle?: Handle;
   children?: RouteTypes[];
 };

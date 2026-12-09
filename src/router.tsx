@@ -38,109 +38,61 @@ const onboarding = (children: RouteTypes[]): RouteTypes => ({
   children,
 });
 
+const backToHome = { header: { showBackButton: true, backButtonRoute: "/" } };
+
 const routes: RouteTypes[] = [
   {
-    element: <StartingUp />,
+    Component: StartingUp,
     children: [
-      {
-        path: "/auth-callback",
-        element: <AuthCallback />,
-      },
-      {
-        path: "/reset-password",
-        element: <ResetPassword />,
-        handle: { header: { showBackButton: true, backButtonRoute: "/" } },
-      },
-      {
-        path: "/error-page",
-        element: <ErrorPage />,
-        handle: { header: { showBackButton: true, backButtonRoute: "/" } },
-      },
-      {
-        path: "*",
-        element: <PageNotFound />,
-        handle: { header: { showBackButton: true, backButtonRoute: "/" } },
-      },
+      { path: "/auth-callback", Component: AuthCallback },
+      { path: "/reset-password", Component: ResetPassword, handle: backToHome },
+      { path: "/error-page", Component: ErrorPage, handle: backToHome },
+      { path: "*", Component: PageNotFound, handle: backToHome },
     ],
   },
 
   guest([
+    { path: "/", Component: Landing },
     {
-      path: "/",
-      element: <Landing />,
-    },
-    {
-      element: <StartingUp />,
+      Component: StartingUp,
       children: [
-        {
-          path: "/sign-up",
-          element: <SignUp />,
-          handle: { header: { showBackButton: true, backButtonRoute: "/" } },
-        },
-        {
-          path: "/login",
-          element: <Login />,
-          handle: { header: { showBackButton: true, backButtonRoute: "/" } },
-        },
+        { path: "/sign-up", Component: SignUp, handle: backToHome },
+        { path: "/login", Component: Login, handle: backToHome },
         {
           path: "/forgot-password",
-          element: <ForgotPassword />,
-          handle: {
-            header: { showBackButton: true, backButtonRoute: "/login" },
-          },
+          Component: ForgotPassword,
+          handle: { header: { showBackButton: true, backButtonRoute: "/login" } },
         },
-        {
-          path: "/check-email",
-          element: <CheckEmail />,
-          handle: { header: { showBackButton: true, backButtonRoute: "/" } },
-        },
+        { path: "/check-email", Component: CheckEmail, handle: backToHome },
       ],
     },
   ]),
 
   auth([
-    onboarding([
-      {
-        element: <App />,
-        children: [
+    {
+      Component: App, // single instance: no remount between onboarding and dashboard
+      children: [
+        onboarding([
           {
             path: "/onboarding",
-            element: <Onboarding />,
+            Component: Onboarding,
             handle: { header: { title: GET_STARTED } },
           },
-        ],
-      },
-    ]),
-
-    dashboard([
-      {
-        element: <App />,
-        children: [
+        ]),
+        dashboard([
           {
             path: "/my-family",
-            element: <MyFamily />,
-            handle: {
-              header: {
-                title: MY_FAMILY,
-                // overflowMenu: "dashboard",
-              },
-            },
+            Component: MyFamily,
+            handle: { header: { title: MY_FAMILY } },
           },
           {
             path: "/settings",
-            element: <SettingsLanding />,
-            handle: {
-              header: {
-                title: SETTINGS,
-                // showBackButton: true,
-                // backButtonRoute: "/dashboard",
-                // overflowMenu: "settings",
-              },
-            },
+            Component: SettingsLanding,
+            handle: { header: { title: SETTINGS } },
           },
-        ],
-      },
-    ]),
+        ]),
+      ],
+    },
   ]),
 ];
 
